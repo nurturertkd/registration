@@ -2,48 +2,95 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>培匠跆拳道訓練中心 - 2026年恆常班報名表</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>培匠跆拳道訓練中心 - 2027年恆常班報名表</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root { --primary: 96 165 250; }
+    :root {
+      --brand: #4B0082;        /* Logo 主色：靛紫 */
+      --brand-light: #6b21a8;  /* 亮一點的深紫 */
+      --brand-soft: #f5f3ff;   /* 極淺薰衣草底 */
+      --accent: #7c3aed;       /* 高對比紫羅蘭（已選狀態/主按鈕） */
+      --accent-dark: #6d28d9;
+      --gold: #f59e0b;         /* 細緻金邊點綴 */
+    }
+    * { -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Noto Sans TC', system-ui, sans-serif;
-      background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 100%);
+      background: linear-gradient(135deg, #f5f3ff 0%, #f8fafc 100%);
       color: #1f2937;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px;
+      padding: 12px 10px 110px;
+    }
+    @media (min-width: 640px) {
+      body { padding: 24px 20px 110px; }
     }
     .form-container {
       background: white;
       max-width: 960px;
       width: 100%;
-      border-radius: 28px;
-      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.1);
+      border-radius: 24px;
+      box-shadow: 0 20px 45px -12px rgba(75, 0, 130, 0.14);
       overflow: hidden;
     }
-    .header {
-      background: linear-gradient(135deg, rgb(96 165 250), rgb(134 239 172));
-      color: white;
-      padding: 48px 24px 40px;
-      text-align: center;
+    @media (min-width: 640px) {
+      .form-container { border-radius: 28px; }
     }
+    .header {
+      background: linear-gradient(135deg, #3b0764 0%, #4B0082 55%, #6b21a8 100%);
+      color: white;
+      padding: 32px 20px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #d97706, #fbbf24, #d97706);
+    }
+    @media (min-width: 640px) {
+      .header { padding: 48px 24px 40px; }
+    }
+
+    /* 步驟數字徽章 */
+    .step-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
     input {
       width: 100%;
-      padding: 16px 18px;
-      border: 2px solid #e5e7eb;
-      border-radius: 12px;
-      font-size: 16px;
-      transition: all 0.25s ease;
+      padding: 14px 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      font-size: 16px; /* 防止 iOS 自動放大 */
+      transition: all 0.2s ease;
       background: #fff;
     }
     input:focus {
-      border-color: rgb(var(--primary));
-      box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.12);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.14);
       outline: none;
     }
     input.input-error {
@@ -57,49 +104,67 @@
       min-height: 18px;
       display: none;
     }
-    .field-error.show {
-      display: block;
+    .field-error.show { display: block; }
+
+    button, .time-slot span {
+      touch-action: manipulation;
     }
-    .calendar-container { 
-      overflow-x: auto; 
+
+    /* Skeleton 載入動畫 */
+    .skeleton {
+      background: linear-gradient(90deg, #f3e8ff 25%, #e9d5ff 50%, #f3e8ff 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+      border-radius: 16px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* 月曆模式 */
+    .calendar-container {
+      overflow-x: auto;
       padding-bottom: 12px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
     }
     .calendar-table {
       width: 100%;
-      min-width: 580px;
+      min-width: 560px;
       border-collapse: separate;
-      border-spacing: 4px;
-      background: #f8fafc;
-      border-radius: 16px;
+      border-spacing: 5px;
+      background: #f5f3ff;
+      border-radius: 18px;
     }
     .calendar-table th {
-      background: #1e40af;
+      background: var(--brand);
       color: white;
-      padding: 8px 4px;
-      font-weight: 600;
+      padding: 10px 4px;
+      font-weight: 700;
       font-size: 13px;
+      border-radius: 10px;
     }
     .calendar-table td {
       background: white;
-      border: 2px solid #e5e7eb;
+      border: 2px solid #e9d5ff;
       border-radius: 12px;
       padding: 6px 4px;
       vertical-align: top;
       min-width: 72px;
     }
     .calendar-table td.disabled {
-      background: #f3f4f6;
-      color: #9ca3af;
+      background: #ede9fe;
+      color: #a78bfa;
       min-width: 36px;
-      border-color: #e5e7eb;
+      border-color: transparent;
+      opacity: 0.5;
     }
     .calendar-table td.empty-day {
-      background: #f9fafb;
-      border-color: #f3f4f6;
+      background: #faf5ff;
+      border-color: #f3e8ff;
       min-width: 42px;
-      opacity: 0.7;
+      opacity: 0.75;
     }
     .calendar-table td.empty-day .date-num {
       font-size: 13px;
@@ -107,235 +172,333 @@
       color: #9ca3af;
       margin-bottom: 2px;
     }
-    .calendar-table td.has-class {
-      min-width: 88px;
-    }
+    .calendar-table td.has-class { min-width: 88px; }
     .calendar-table td.holiday {
-      background: #fff7ed;
-      border-color: #fdba74;
+      background: #fffbeb;
+      border-color: #fde68a;
     }
-    .calendar-table td.holiday .holiday-label {
-      display: block;
+    .holiday-pill {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
       font-size: 10px;
-      color: #c2410c;
-      font-weight: 500;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 2px 6px;
+      border-radius: 999px;
+      margin: 0 auto 3px;
       text-align: center;
-      line-height: 1.3;
-      margin-bottom: 3px;
       word-break: break-word;
     }
     .time-slot span {
       display: block;
-      background: #f1f5f9;
-      border: 2px solid #e2e8f0;
-      padding: 6px 6px;
-      margin: 3px 1px;
+      background: #f5f3ff;
+      border: 2px solid #ddd6fe;
+      color: var(--brand);
+      padding: 8px 6px;
+      margin: 4px 1px;
       border-radius: 10px;
       font-size: 12.5px;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.18s ease;
       text-align: center;
-      font-weight: 500;
+      font-weight: 600;
       line-height: 1.25;
     }
     .time-slot span:hover {
-      background: #e0f2fe;
-      border-color: rgb(var(--primary));
+      background: #ede9fe;
+      border-color: var(--accent);
+    }
+    .time-slot span:active {
+      transform: scale(0.96);
     }
     .time-slot span.selected {
-      background: rgb(var(--primary));
+      background: var(--accent);
       color: white;
-      border-color: rgb(var(--primary));
-      transform: scale(1.03);
+      border-color: var(--brand);
+      box-shadow: 0 3px 10px rgba(75, 0, 130, 0.35);
     }
     .scroll-hint {
       display: none;
       text-align: center;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #6b7280;
-      margin: 6px 0 10px;
+      margin: 4px 0 8px;
     }
     @media (max-width: 640px) {
       .scroll-hint { display: block; }
-      .calendar-table { min-width: 520px; }
     }
+
+    /* 刪除課堂的交叉按鈕 */
+    .remove-class-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: #dc2626;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .remove-class-btn:hover {
+      background: #ef4444;
+      color: white;
+    }
+    .remove-class-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* 底部固定操作列（Sticky Bar） */
+    .sticky-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid #e9d5ff;
+      box-shadow: 0 -8px 24px -8px rgba(75, 0, 130, 0.12);
+      padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+      z-index: 900;
+      transform: translateY(110%);
+      transition: transform 0.25s ease;
+    }
+    .sticky-bar.visible {
+      transform: translateY(0);
+    }
+    .sticky-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* 彈窗：手機版為底部滑出抽屜 */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.65);
-      align-items: center;
+      background: rgba(59, 7, 100, 0.58);
+      align-items: flex-end;
       justify-content: center;
       z-index: 2000;
+      overscroll-behavior: contain;
     }
     .modal.active { display: flex; }
     .modal-content {
       background: white;
-      border-radius: 24px;
-      box-shadow: 0 30px 60px -15px rgb(0 0 0 / 0.25);
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -10px 40px -10px rgb(0 0 0 / 0.25);
       max-width: 680px;
-      width: 92%;
-      max-height: 88vh;
+      width: 100%;
+      max-height: 86vh;
       overflow-y: auto;
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
     }
+    @media (min-width: 640px) {
+      .modal { align-items: center; }
+      .modal-content {
+        border-radius: 24px;
+        width: 92%;
+        box-shadow: 0 30px 60px -15px rgb(0 0 0 / 0.25);
+        padding-bottom: 32px;
+      }
+    }
+
     .btn-primary {
-      background: rgb(var(--primary));
+      background: var(--brand);
       color: white;
+      transition: all 0.2s ease;
     }
-    .btn-primary:hover {
-      background: #1e40af;
-      transform: translateY(-2px);
+    .btn-primary:hover { background: var(--brand-light); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #7c3aed 0%, #4B0082 100%);
+      color: white;
+      transition: all 0.2s ease;
     }
-    .floating-counter {
-      background: linear-gradient(135deg, rgb(96 165 250), rgb(134 239 172));
+    .btn-accent:hover {
+      background: linear-gradient(135deg, #6d28d9 0%, #3b0764 100%);
     }
-    .error { color: #ef4444; font-size: 14px; margin-top: 4px; }
+    .btn-accent:active { transform: scale(0.98); }
+    .btn-accent:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
   </style>
 </head>
 <body>
   <div class="form-container" id="formContainer">
-<div class="header">
-  <h1 class="text-4xl font-bold mb-2">培匠跆拳道訓練中心</h1>
-  <p class="text-2xl font-semibold opacity-90 mb-1">香港實用跆拳道協會旗下道場</p>
-  <p class="text-xl opacity-95">2026年恆常班報名表</p>
-</div>
+    <div class="header">
+      <h1 class="text-2xl sm:text-4xl font-bold mb-1.5 sm:mb-2">培匠跆拳道訓練中心</h1>
+      <p class="text-base sm:text-2xl font-semibold opacity-95 mb-1">香港實用跆拳道協會旗下道場</p>
+      <p class="text-base sm:text-xl opacity-90">2027年恆常班報名表</p>
+    </div>
 
-    <div class="p-8 md:p-12">
-      <div id="errorMessage" class="hidden bg-red-50 border border-red-200 text-red-600 p-5 rounded-3xl mb-8 text-center"></div>
+    <div class="p-5 sm:p-8 md:p-12">
+      <div id="errorMessage" class="hidden bg-red-50 border border-red-200 text-red-600 p-4 rounded-2xl mb-6 text-center text-sm sm:text-base"></div>
       
-      <div class="intro-text text-gray-600 text-[17px] leading-relaxed mb-10 space-y-3">
+      <div class="intro-text text-gray-600 text-[15px] sm:text-[17px] leading-relaxed mb-8 sm:mb-10 space-y-2.5">
         <p>家長你好！👋</p>
-        <p id="introMonths" class="font-medium text-lg"></p>
-        <p>歡迎繼續報讀恆常班，幫小朋友持續提升跆拳道技術！</p>
-        <p>歡迎大家踴躍參加！</p>
-        
-        <p>請按照小朋友嘅時間表填寫以下資料。</p>
-        <p class="text-blue-600 font-medium">提交成功後會收到教練 WhatsApp 確認訊息</p>
+        <p id="introMonths" class="font-semibold text-base sm:text-lg text-[#4B0082]"></p>
+        <p>多謝支持，歡迎繼續幫小朋友報讀恆常班，一齊持續提升跆拳道技術！</p>
+        <p>請按小朋友嘅時間表填寫以下資料，<span class="text-[#6d28d9] font-semibold">提交後會收到教練 WhatsApp 確認訊息</span>。</p>
       </div>
 
-      <form id="registrationForm" action="https://docs.google.com/forms/d/e/1FAIpQLSe0kOPO9hkI1TmXDOGEMSonsd79Lu5Cenam3qqexGpKctcaDw/formResponse" method="POST" class="space-y-12">
+      <form id="registrationForm" action="https://docs.google.com/forms/d/e/1FAIpQLSeqgSZkQkcoco7zdhQyPlj-mmbkhK7XrbURMG-rZUXf-4mLzg/formResponse" method="POST" class="space-y-9 sm:space-y-12">
         <div>
-          <h2 class="text-2xl font-semibold mb-6">學員資訊</h2>
-          <div class="space-y-6">
+          <h2 class="step-heading text-xl sm:text-2xl font-bold text-[#4B0082] mb-4 sm:mb-6">
+            <span class="step-badge">1</span>
+            <span>學員資訊</span>
+          </h2>
+          <div class="space-y-5">
             <div>
-              <label class="block font-medium mb-2" for="name">學員中文姓名</label>
-              <input type="text" id="name" name="entry.1485466301" autocomplete="name" required>
+              <label class="block font-medium mb-1.5 text-sm sm:text-base" for="name">學員中文姓名</label>
+              <input type="text" id="name" name="entry.1485466301" autocomplete="name" placeholder="請輸入中文全名" required>
               <div class="field-error" id="nameError">請輸入學員中文姓名</div>
             </div>
             <div>
-              <label class="block font-medium mb-2" for="phone">聯絡電話（需接收WhatsApp）</label>
-              <input type="tel" id="phone" name="entry.1919163075" inputmode="numeric" autocomplete="tel" required>
+              <label class="block font-medium mb-1.5 text-sm sm:text-base" for="phone">聯絡電話（需接收WhatsApp）</label>
+              <input type="tel" id="phone" name="entry.1919163075" inputmode="numeric" autocomplete="tel" placeholder="例如：91234567" required>
               <div class="field-error" id="phoneError">請輸入有效的香港手機號碼（8位數字）</div>
             </div>
           </div>
         </div>
 
         <div>
-          <h2 class="text-2xl font-semibold mb-6">課程選擇</h2>
+          <h2 class="step-heading text-xl sm:text-2xl font-bold text-[#4B0082] mb-4 sm:mb-6">
+            <span class="step-badge">2</span>
+            <span>選擇班別</span>
+          </h2>
           <input type="hidden" id="totalClasses" name="entry.1451557446">
           <input type="hidden" id="classType" name="entry.781986668">
           <input type="hidden" id="selectedDates" name="entry.1595158618">
           
-          <label class="block font-medium mb-3">選擇班別</label>
-          <div id="classTypeButtons" class="space-y-6"></div>
+          <div id="classTypeButtons" class="space-y-5">
+            <!-- Skeleton Loading -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div class="skeleton h-[72px]"></div>
+              <div class="skeleton h-[72px]"></div>
+              <div class="skeleton h-[72px]"></div>
+              <div class="skeleton h-[72px] sm:hidden"></div>
+            </div>
+          </div>
         </div>
 
-        <div id="scheduleSection" class="hidden">
-          <h2 class="text-2xl font-semibold mb-6">選擇上課日期與時段</h2>
-          <p class="text-sm text-gray-500 mb-6">有 * 為色帶可參加班別</p>
+        <div id="scheduleSection" class="hidden scroll-mt-4">
+          <h2 class="step-heading text-xl sm:text-2xl font-bold text-[#4B0082] mb-2">
+            <span class="step-badge">3</span>
+            <span>選擇上課日期與時段</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-500 mb-5 pl-10">有 * 為色帶可參加班別</p>
           <div id="calendar" class="calendar-container"></div>
-          <p id="classCountPrompt" class="text-center text-gray-600 mt-6 font-medium"></p>
+          <p id="classCountPrompt" class="text-center text-[#4B0082] mt-5 font-bold text-base sm:text-lg"></p>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-4 pt-6">
-          <button type="submit" class="btn-primary flex-1 py-5 text-lg font-semibold">下一步：確認資料</button>
-          <button type="button" onclick="showClearFormConfirmModal()" class="bg-gray-100 hover:bg-gray-200 flex-1 py-5 text-lg font-semibold">清除表單</button>
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4">
+          <button type="submit" class="btn-accent flex-1 py-4 sm:py-5 text-base sm:text-lg font-bold rounded-2xl shadow-lg">下一步：確認資料</button>
+          <button type="button" onclick="showClearFormConfirmModal()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 flex-1 py-3.5 sm:py-5 text-base sm:text-lg font-semibold rounded-2xl">清除表單</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Floating Counter -->
-  <div id="floating-counter" onclick="showClassModal()" 
-       class="floating-counter hidden fixed bottom-6 right-6 w-20 h-20 rounded-3xl flex flex-col items-center justify-center text-white cursor-pointer shadow-2xl z-50">
-    <span class="text-xs opacity-90">已選</span>
-    <span class="count text-2xl font-bold">0 堂</span>
+  <!-- 底部固定操作列（Sticky Bar） -->
+  <div id="stickyBar" class="sticky-bar" aria-live="polite">
+    <div class="sticky-bar-inner">
+      <button type="button" onclick="showClassModal()" class="text-left group">
+        <div class="text-xs text-gray-500 group-hover:text-[#4B0082]">點擊檢視已選課程</div>
+        <div class="text-lg font-bold text-[#4B0082] leading-tight">
+          已選 <span id="stickyCount" class="text-[#7c3aed]">0</span> 堂
+        </div>
+      </button>
+      <button type="button" onclick="triggerFormReview()" class="btn-accent px-6 py-3 rounded-2xl font-bold text-sm sm:text-base shadow-md">
+        確認報名
+      </button>
+    </div>
   </div>
 
   <!-- Confirm Modal -->
   <div id="confirmModal" class="modal">
-    <div class="modal-content p-8">
-      <h2 class="text-2xl font-semibold mb-6">請確認報名資料</h2>
-      <div id="confirmContent" class="space-y-4 text-gray-700"></div>
-      <div class="flex gap-4 mt-10">
-        <button onclick="cancelSubmission()" class="flex-1 py-4 bg-gray-100 hover:bg-gray-200 rounded-2xl">返回修改</button>
-        <button onclick="confirmSubmission()" class="flex-1 py-4 btn-primary rounded-2xl">確認提交</button>
+    <div class="modal-content p-6 sm:p-8">
+      <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-4 sm:hidden"></div>
+      <h2 class="text-xl sm:text-2xl font-bold text-[#4B0082] mb-4">請確認報名資料</h2>
+      <div id="confirmContent" class="space-y-3 text-gray-700 text-sm sm:text-base"></div>
+      <div class="flex gap-3 mt-7">
+        <button type="button" onclick="cancelSubmission()" class="flex-1 py-3.5 sm:py-4 bg-gray-100 hover:bg-gray-200 rounded-2xl font-medium">返回修改</button>
+        <button type="button" id="confirmSubmitBtn" onclick="confirmSubmission()" class="flex-1 py-3.5 sm:py-4 btn-accent rounded-2xl font-bold">確認提交</button>
       </div>
     </div>
   </div>
 
   <!-- Class Modal -->
   <div id="classModal" class="modal">
-    <div class="modal-content p-8">
-      <h2 class="text-2xl font-semibold mb-4">已選課程</h2>
-      <div id="classModalContent" class="max-h-96 overflow-auto text-sm"></div>
-      <div class="flex gap-4 mt-8">
-        <button onclick="showResetConfirmModal()" class="flex-1 py-4 bg-red-100 text-red-700 rounded-2xl">重選課堂</button>
-        <button onclick="closeClassModal()" class="flex-1 py-4 bg-gray-100 hover:bg-gray-200 rounded-2xl">關閉</button>
+    <div class="modal-content p-6 sm:p-8">
+      <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-4 sm:hidden"></div>
+      <h2 class="text-xl sm:text-2xl font-bold text-[#4B0082] mb-4">已選課程</h2>
+      <div id="classModalContent" class="max-h-[55vh] overflow-auto text-sm"></div>
+      <div class="flex gap-3 mt-6">
+        <button type="button" onclick="showResetConfirmModal()" class="flex-1 py-3.5 bg-red-100 text-red-700 rounded-2xl font-medium">重選課堂</button>
+        <button type="button" onclick="closeClassModal()" class="flex-1 py-3.5 bg-gray-100 hover:bg-gray-200 rounded-2xl font-medium">關閉</button>
       </div>
     </div>
   </div>
 
   <div id="resetConfirmModal" class="modal">
-    <div class="modal-content p-8 max-w-sm mx-auto">
-      <h2 class="text-xl font-semibold mb-4">確認清除課堂</h2>
-      <p>是否確定清除全部已選課堂？</p>
-      <div class="flex gap-4 mt-8">
-        <button onclick="confirmResetClasses()" class="flex-1 py-4 btn-primary rounded-2xl">是</button>
-        <button onclick="closeResetConfirmModal()" class="flex-1 py-4 bg-gray-100 rounded-2xl">否</button>
+    <div class="modal-content p-6 sm:p-8 sm:max-w-sm mx-auto">
+      <h2 class="text-xl font-bold text-[#4B0082] mb-3">確認清除課堂</h2>
+      <p class="text-gray-600">是否確定清除全部已選課堂？</p>
+      <div class="flex gap-3 mt-6">
+        <button type="button" onclick="confirmResetClasses()" class="flex-1 py-3.5 btn-primary rounded-2xl font-semibold">是</button>
+        <button type="button" onclick="closeResetConfirmModal()" class="flex-1 py-3.5 bg-gray-100 rounded-2xl font-medium">否</button>
       </div>
     </div>
   </div>
 
   <div id="clearFormConfirmModal" class="modal">
-    <div class="modal-content p-8 max-w-sm mx-auto">
-      <h2 class="text-xl font-semibold mb-4">確認清除表單</h2>
-      <p>是否確定清除所有資料並重新輸入？</p>
-      <div class="flex gap-4 mt-8">
-        <button onclick="confirmClearForm()" class="flex-1 py-4 btn-primary rounded-2xl">是</button>
-        <button onclick="closeClearFormConfirmModal()" class="flex-1 py-4 bg-gray-100 rounded-2xl">否</button>
+    <div class="modal-content p-6 sm:p-8 sm:max-w-sm mx-auto">
+      <h2 class="text-xl font-bold text-[#4B0082] mb-3">確認清除表單</h2>
+      <p class="text-gray-600">是否確定清除所有資料並重新輸入？</p>
+      <div class="flex gap-3 mt-6">
+        <button type="button" onclick="confirmClearForm()" class="flex-1 py-3.5 btn-primary rounded-2xl font-semibold">是</button>
+        <button type="button" onclick="closeClearFormConfirmModal()" class="flex-1 py-3.5 bg-gray-100 rounded-2xl font-medium">否</button>
       </div>
     </div>
   </div>
 
-  <div id="thankYouPage" class="hidden form-container p-12 text-center">
-    <h2 class="text-3xl font-bold mb-6">報名成功！🎉</h2>
-    <p class="text-gray-600">您將收到 WhatsApp 確認訊息</p>
-    <button onclick="restartForm()" class="mt-10 btn-primary px-12 py-4 text-lg">重新報名</button>
+  <div id="thankYouPage" class="hidden form-container p-10 sm:p-12 text-center">
+    <div class="w-16 h-16 bg-purple-100 text-[#4B0082] rounded-full flex items-center justify-center text-3xl mx-auto mb-5 font-bold">✓</div>
+    <h2 class="text-2xl sm:text-3xl font-bold text-[#4B0082] mb-3">報名成功！🎉</h2>
+    <p class="text-gray-600 text-base sm:text-lg">您將收到教練 WhatsApp 確認訊息</p>
+    <button type="button" onclick="restartForm()" class="mt-8 btn-accent px-10 py-4 text-base sm:text-lg font-bold rounded-2xl shadow-md">重新報名</button>
   </div>
 
-  <footer class="w-full max-w-[960px] text-center text-gray-400 text-sm mt-8">
-    版本 2.1 • 2026現有學員恆常班版
+  <footer class="w-full max-w-[960px] text-center text-gray-400 text-xs sm:text-sm mt-6">
+    版本 2.7 • 2027現有學員恆常班版
   </footer>
 
   <script>
     let schedules = {};
-    let holidays = {}; // { '2026-09-25': '中秋節翌日', ... }
+    let holidays = {};
     let previousSelectedDates = [];
     let selectedClassType = '';
+    const year = '2027';
+    const months = ['01', '02', '03'];
     const weekdayOrder = ['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期日'];
-    const year = '2026';
-    const months = ['11','12'];
-    const sheetName = `202609培匠恆常班時間表`;
+    const sheetName = `202701培匠恆常班時間表`;
     const spreadsheetId = '1IGczhrahIZF2W6_RUUU9ib5vQ1vkLVDIQEObWxEStgU';
-    // 由 I 欄開始讀取（班別、星期、時間、色帶向、日期...）
-    const apiUrl = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:json&tq=SELECT%20I%2CJ%2CK%2CL%2CM%2CN%2CO%2CP%2CQ%2CR%2CS%2CT%2CU%2CV%2CW%2CX%2CY%2CZ%2CAA%2CAB%2CAC%2CAD%2CAE%2CAF%2CAG%2CAH%2CAI%2CAJ%2CAK%2CAL%2CAM%2CAN%2CAO%2CAP%2CAQ%2CAR%2CAS%2CAT%2CAU%2CAV%2CAW%2CAX&sheet=${encodeURIComponent(sheetName)}&gid=1802847113`;
-    // 假期：D 欄日期、F 欄名稱
-    const holidayApiUrl = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:json&tq=SELECT%20D%2CF&sheet=${encodeURIComponent(sheetName)}&gid=1802847113`;
+    const apiUrl = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:json&tq=SELECT%20J%2CK%2CL%2CM%2CN%2CO%2CP%2CQ%2CR%2CS%2CT%2CU%2CV%2CW%2CX%2CY%2CZ%2CAA%2CAB%2CAC%2CAD%2CAE%2CAF%2CAG%2CAH%2CAI%2CAJ%2CAK%2CAL%2CAM%2CAN%2CAO%2CAP%2CAQ%2CAR%2CAS%2CAT%2CAU%2CAV%2CAW%2CAX%2CAY&sheet=${encodeURIComponent(sheetName)}&gid=1665933338`;
+    const holidayApiUrl = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:json&tq=SELECT%20E%2CG&sheet=${encodeURIComponent(sheetName)}&gid=1665933338`;
 
-    document.getElementById('introMonths').textContent = `以下為2026培匠現有學員恆常班報名表格📝`;
+    document.getElementById('introMonths').textContent = `以下係 2027 年培匠現有學員恆常班報名表 📝`;
 
-    // 解析 Google Viz 的 Date(year, month0, day) 格式
     function parseGvizDate(val, formatted) {
       if (formatted && /^\d{4}-\d{2}-\d{2}$/.test(formatted)) return formatted;
       if (typeof val === 'string') {
@@ -352,7 +515,6 @@
 
     async function loadScheduleFromSheet() {
       try {
-        // 並行載入課表 + 假期
         const [classRes, holidayRes] = await Promise.all([
           fetch(apiUrl),
           fetch(holidayApiUrl)
@@ -362,7 +524,6 @@
           holidayRes.text()
         ]);
 
-        // ===== 解析假期 =====
         const holidayMatch = holidayText.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
         if (holidayMatch) {
           const hData = JSON.parse(holidayMatch[1]);
@@ -373,14 +534,11 @@
             if (!dateCell) return;
             const dateStr = parseGvizDate(dateCell.v, dateCell.f);
             const name = nameCell?.v?.toString().trim();
-            if (dateStr && name) {
-              newHolidays[dateStr] = name; // 保留換行，稍後用 <br> 顯示
-            }
+            if (dateStr && name) newHolidays[dateStr] = name;
           });
           holidays = newHolidays;
         }
 
-        // ===== 解析課表 =====
         const jsonMatch = classText.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
         if (!jsonMatch) throw new Error("無法解析課表");
         
@@ -425,7 +583,6 @@
       el.classList.remove('hidden');
     }
 
-    // 自動計算課堂時長（小時）
     function getDurationHours(timeStr) {
       if (!timeStr) return null;
       const match = timeStr.match(/(\d{1,2}):(\d{2})\s*(am|pm)\s*-\s*(\d{1,2}):(\d{2})\s*(am|pm)/i);
@@ -445,77 +602,63 @@
     function updateClassTypeButtons() {
       const container = document.getElementById('classTypeButtons');
       container.innerHTML = '';
-      container.className = 'space-y-6';
 
-      // 分組定義（只顯示實際有資料的班別）
       const groups = [
-        {
-          title: '幼兒 / 兒童班',
-          types: ['3至5歲幼兒班', '6歲或以上班(初)', '6歲或以上班(高)']
-        },
-        {
-          title: '成人及青少年班',
-          types: ['成人及青少年班(初)', '成人及青少年班(高)']
-        },
-        {
-          title: '專項班',
-          types: ['恆常品勢班', '品勢日', '搏擊日']
-        }
+        { title: '幼兒 / 兒童班', types: ['3至5歲幼兒班', '6歲或以上班(初)', '6歲或以上班(高)'] },
+        { title: '成人及青少年班', types: ['成人及青少年班(初)', '成人及青少年班(高)'] },
+        { title: '專項班', types: ['恆常品勢班', '品勢日', '搏擊日'] }
       ];
 
-      // 把未在分組內的班別放到「其他」
       const knownTypes = new Set(groups.flatMap(g => g.types));
       const otherTypes = Object.keys(schedules).filter(t => !knownTypes.has(t));
-      if (otherTypes.length) {
-        groups.push({ title: '其他', types: otherTypes });
-      }
+      if (otherTypes.length) groups.push({ title: '其他', types: otherTypes });
 
       groups.forEach(group => {
         const available = group.types.filter(t => schedules[t]);
         if (available.length === 0) return;
 
-        // 組標題
         const titleEl = document.createElement('div');
-        titleEl.className = 'text-sm font-semibold text-gray-500 mb-2 tracking-wide';
+        titleEl.className = 'text-xs sm:text-sm font-semibold text-gray-500 mb-2 tracking-wide';
         titleEl.textContent = group.title;
         container.appendChild(titleEl);
 
-        // 該組按鈕容器
         const btnWrap = document.createElement('div');
-        btnWrap.className = 'flex flex-wrap gap-3';
+        btnWrap.className = 'grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3';
 
         available.forEach(type => {
-          // 計算時長
           let hours = null;
           const timeKeys = Object.keys(schedules[type] || {});
           if (timeKeys.length > 0) {
-            const firstSlot = schedules[type][timeKeys[0]][0];
-            hours = getDurationHours(firstSlot?.fullTimeSlot);
+            hours = getDurationHours(schedules[type][timeKeys[0]][0]?.fullTimeSlot);
           }
 
+          const countForType = previousSelectedDates.filter(d => !d.pendingCancel && d.classType === type).length;
+
           const btn = document.createElement('button');
+          btn.type = 'button';
           const isSelected = selectedClassType === type;
-          btn.className = `px-5 py-3 rounded-2xl border-2 text-left transition-all min-w-[140px] ${
+          btn.className = `relative px-4 py-3.5 rounded-2xl border-2 text-left transition-all sm:min-w-[160px] ${
             isSelected
-              ? 'bg-blue-500 text-white border-blue-500 shadow-md'
-              : 'border-blue-100 bg-blue-50 hover:border-blue-300 text-gray-800'
+              ? 'bg-[#4B0082] text-white border-[#4B0082] shadow-md'
+              : 'border-purple-100 bg-[#f5f3ff] hover:border-[#7c3aed] text-gray-800'
           }`;
 
-          // 兩行顯示：班名 + 時長
           btn.innerHTML = `
-            <span class="block font-medium leading-tight">${type}</span>
-            ${hours ? `<span class="block text-sm mt-0.5 ${isSelected ? 'text-blue-100' : 'text-gray-500'}">${hours}小時</span>` : ''}
+            ${isSelected ? '<span class="absolute top-2 right-2.5 text-amber-300 font-bold text-sm">✓</span>' : ''}
+            <span class="block font-semibold text-sm sm:text-base leading-tight pr-4">${type}</span>
+            <span class="flex items-center justify-between gap-2 mt-1">
+              ${hours ? `<span class="text-xs sm:text-sm ${isSelected ? 'text-purple-200 font-medium' : 'text-gray-500'}">${hours}小時</span>` : '<span></span>'}
+              ${countForType > 0 ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-[#3b0764]">已選${countForType}</span>` : ''}
+            </span>
           `;
 
           btn.onclick = () => {
-            selectedClassType = type; // 只存純班別名，不帶時長
+            selectedClassType = type;
             updateClassTypeButtons();
             updateCalendar();
-            // 自動平滑滾動到月曆
             setTimeout(() => {
-              const section = document.getElementById('scheduleSection');
-              if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 50);
+              document.getElementById('scheduleSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
           };
           btnWrap.appendChild(btn);
         });
@@ -527,9 +670,9 @@
     function updateClassCountPrompt() {
       const count = previousSelectedDates.filter(d => !d.pendingCancel).length;
       document.getElementById('classCountPrompt').textContent = `已選：${count} 堂`;
-      const fc = document.getElementById('floating-counter');
-      fc.querySelector('.count').textContent = `${count} 堂`;
-      fc.classList.toggle('hidden', count === 0);
+      document.getElementById('stickyCount').textContent = count;
+      document.getElementById('stickyBar').classList.toggle('visible', count > 0);
+      updateClassTypeButtons();
     }
 
     function updateCalendar() {
@@ -541,15 +684,14 @@
       }
       document.getElementById('scheduleSection').classList.remove('hidden');
 
-      // 手機提示
       const hint = document.createElement('div');
       hint.className = 'scroll-hint';
       hint.textContent = '← 左右滑動可睇完整月曆 →';
       container.appendChild(hint);
 
-      months.forEach((month) => {
+      months.forEach(month => {
         const title = document.createElement('div');
-        title.className = "text-xl font-semibold mb-3 mt-6 first:mt-0";
+        title.className = "text-lg sm:text-xl font-bold text-[#4B0082] mb-3 mt-6 first:mt-0";
         title.textContent = `${year}年${month}月`;
         container.appendChild(title);
 
@@ -566,11 +708,8 @@
         table.appendChild(thead);
 
         const tbody = document.createElement('tbody');
-        
-        const firstDay = new Date(`${year}-${month}-01`);
-        const startingDayOfWeek = firstDay.getDay(); // 0=Sunday
-        const offset = startingDayOfWeek === 0 ? 6 : startingDayOfWeek - 1; // Monday-first
-
+        const firstDay = new Date(parseInt(year, 10), parseInt(month, 10) - 1, 1);
+        const offset = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
         let currentDate = new Date(firstDay);
         currentDate.setDate(currentDate.getDate() - offset);
 
@@ -578,9 +717,8 @@
           const tr = document.createElement('tr');
           for (let i = 0; i < 7; i++) {
             const td = document.createElement('td');
-            
             const dateStr = `${currentDate.getFullYear()}-${String(currentDate.getMonth()+1).padStart(2,'0')}-${String(currentDate.getDate()).padStart(2,'0')}`;
-            const isCurrentMonth = currentDate.getMonth() + 1 === parseInt(month);
+            const isCurrentMonth = currentDate.getMonth() + 1 === parseInt(month, 10);
 
             if (!isCurrentMonth) {
               td.classList.add('disabled');
@@ -589,7 +727,6 @@
               continue;
             }
 
-            // 檢查呢日有冇課
             let hasClass = false;
             const slotDiv = document.createElement('div');
             slotDiv.className = "time-slot";
@@ -601,15 +738,10 @@
                     hasClass = true;
                     const span = document.createElement('span');
                     span.textContent = slot.displayTime + (slot.hasAsterisk ? "*" : "");
-                    span.dataset.date = dateStr;
-                    span.dataset.timeKey = timeKey;
-                    span.dataset.fullTime = slot.fullTimeSlot;
-                    span.dataset.weekday = slot.weekday;
-
-                    const isSelected = previousSelectedDates.some(d => 
-                      d.date === dateStr && d.timeSlot === timeKey && !d.pendingCancel);
+                    const isSelected = previousSelectedDates.some(d =>
+                      d.classType === selectedClassType && d.date === dateStr && d.timeSlot === timeKey && !d.pendingCancel
+                    );
                     if (isSelected) span.classList.add('selected');
-
                     span.addEventListener('click', () => toggleTimeSlot(span, dateStr, timeKey, slot.fullTimeSlot, slot.weekday));
                     slotDiv.appendChild(span);
                   }
@@ -617,56 +749,47 @@
               });
             }
 
-            // 假期判斷
             const holidayName = holidays[dateStr] || null;
-            if (holidayName) {
-              td.classList.add('holiday');
-            }
-
-            // 有課 vs 冇課 視覺差異
-            if (hasClass) {
-              td.classList.add('has-class');
-            } else if (!holidayName) {
-              td.classList.add('empty-day');
-            }
+            if (holidayName) td.classList.add('holiday');
+            if (hasClass) td.classList.add('has-class');
+            else if (!holidayName) td.classList.add('empty-day');
 
             const dateDiv = document.createElement('div');
-            dateDiv.className = hasClass 
-              ? "font-bold text-base mb-1 text-center date-num" 
-              : "date-num text-center";
+            dateDiv.className = hasClass ? "font-bold text-base mb-1 text-center date-num text-[#4B0082]" : "date-num text-center";
             dateDiv.textContent = `${currentDate.getMonth()+1}/${currentDate.getDate()}`;
             td.appendChild(dateDiv);
 
-            // 顯示假期名稱
             if (holidayName) {
+              const pillWrap = document.createElement('div');
+              pillWrap.className = 'text-center';
               const holLabel = document.createElement('span');
-              holLabel.className = 'holiday-label';
-              // 支援換行（例如「重陽節翌日」+「實用盃搏擊邀請賽」）
+              holLabel.className = 'holiday-pill';
               holLabel.innerHTML = holidayName.replace(/\n/g, '<br>');
-              td.appendChild(holLabel);
+              pillWrap.appendChild(holLabel);
+              td.appendChild(pillWrap);
             }
 
             td.appendChild(slotDiv);
-
             tr.appendChild(td);
             currentDate.setDate(currentDate.getDate() + 1);
           }
           tbody.appendChild(tr);
-          
-          if (currentDate.getMonth() + 1 > parseInt(month)) break;
+          if (currentDate.getMonth() + 1 > parseInt(month, 10) || currentDate.getFullYear() > parseInt(year, 10)) break;
         }
-        
+
         table.appendChild(tbody);
         container.appendChild(table);
       });
       updateClassCountPrompt();
     }
 
-    function toggleTimeSlot(span, dateStr, timeKey, fullTimeSlot, weekday) {
-      const index = previousSelectedDates.findIndex(d => d.date === dateStr && d.timeSlot === timeKey);
+    function toggleTimeSlot(el, dateStr, timeKey, fullTimeSlot, weekday) {
+      const index = previousSelectedDates.findIndex(d =>
+        d.classType === selectedClassType && d.date === dateStr && d.timeSlot === timeKey
+      );
       if (index > -1) {
         previousSelectedDates.splice(index, 1);
-        span.classList.remove('selected');
+        el.classList.remove('selected');
       } else {
         previousSelectedDates.push({
           classType: selectedClassType,
@@ -676,18 +799,43 @@
           weekday: weekday,
           pendingCancel: false
         });
-        span.classList.add('selected');
+        el.classList.add('selected');
       }
       updateSelectedDatesInput();
       updateClassCountPrompt();
     }
 
+    // 在確認畫面或已選課程視窗刪除單一課堂
+    function removeSelectedClass(index) {
+      if (index < 0 || index >= previousSelectedDates.length) return;
+      previousSelectedDates.splice(index, 1);
+      updateSelectedDatesInput();
+      updateCalendar();
+
+      const activeDates = previousSelectedDates.filter(d => !d.pendingCancel);
+
+      // 若已選課程明細視窗正在開啟，即時重新渲染
+      if (document.getElementById('classModal').classList.contains('active')) {
+        document.getElementById('classModalContent').innerHTML = generateGroupedDates(previousSelectedDates);
+      }
+
+      // 若確認視窗正在開啟，即時重新渲染或關閉
+      if (document.getElementById('confirmModal').classList.contains('active')) {
+        if (activeDates.length === 0) {
+          hideModal('confirmModal');
+          alert('已移除所有課堂，請重新選擇至少一堂課');
+        } else {
+          renderConfirmContent();
+        }
+      }
+    }
+
     function updateSelectedDatesInput() {
-      document.getElementById('selectedDates').value = previousSelectedDates
-        .filter(d => !d.pendingCancel)
+      const active = previousSelectedDates.filter(d => !d.pendingCancel);
+      document.getElementById('selectedDates').value = active
         .map(d => formatDateWithDay(d.date, d.fullTimeSlot, d.classType))
         .join(', ');
-      document.getElementById('classType').value = [...new Set(previousSelectedDates.map(d => d.classType))].join(', ');
+      document.getElementById('classType').value = [...new Set(active.map(d => d.classType))].join(', ');
     }
 
     function formatDateWithDay(dateStr, fullTimeSlot, classType) {
@@ -700,10 +848,14 @@
     }
 
     function generateGroupedDates(dates) {
-      if (!dates.length) return '<p class="text-gray-500">尚未選擇任何課程</p>';
+      const activeWithIndex = dates
+        .map((d, idx) => ({ ...d, _idx: idx }))
+        .filter(d => !d.pendingCancel);
+
+      if (!activeWithIndex.length) return '<p class="text-gray-500">尚未選擇任何課程</p>';
+
       const grouped = {};
-      dates.forEach(d => {
-        if (d.pendingCancel) return;
+      activeWithIndex.forEach(d => {
         const ct = d.classType;
         const wd = d.weekday;
         const month = d.date.slice(0,7);
@@ -716,18 +868,21 @@
       let html = '';
       Object.keys(grouped).forEach(classType => {
         const total = Object.values(grouped[classType]).flatMap(w => Object.values(w)).flat().length;
-        html += `<div class="mb-8"><h3 class="font-bold text-xl mb-3 text-blue-700">${classType} (${total}堂)</h3>`;
+        html += `<div class="mb-6"><h3 class="font-bold text-lg mb-2 text-[#4B0082]">${classType} <span class="text-[#7c3aed]">(${total}堂)</span></h3>`;
         weekdayOrder.forEach(weekday => {
           if (!grouped[classType][weekday]) return;
-          const months = grouped[classType][weekday];
-          const wdCount = Object.values(months).flat().length;
-          html += `<div class="mb-5"><h4 class="font-semibold text-lg mb-3">${weekday} (${wdCount}堂)</h4>`;
-          Object.keys(months).sort().forEach(month => {
-            const items = months[month].sort((a,b) => a.date.localeCompare(b.date));
-            const monthName = `${parseInt(month.split('-')[1])}月`;
-            html += `<div class="mb-4"><h5 class="font-medium mb-2">${monthName} (${items.length}堂)</h5><ul class="pl-6 space-y-1">`;
+          const mGroups = grouped[classType][weekday];
+          const wdCount = Object.values(mGroups).flat().length;
+          html += `<div class="mb-4"><h4 class="font-semibold text-base mb-1.5">${weekday} (${wdCount}堂)</h4>`;
+          Object.keys(mGroups).sort().forEach(month => {
+            const items = mGroups[month].sort((a,b) => a.date.localeCompare(b.date));
+            html += `<div class="mb-2"><h5 class="font-medium text-sm text-gray-600 mb-1">${parseInt(month.split('-')[1], 10)}月 (${items.length}堂)</h5><ul class="pl-2 space-y-1.5 text-sm">`;
             items.forEach(item => {
-              html += `<li class="py-1">• ${formatSimpleDate(item.date, item.fullTimeSlot)}</li>`;
+              html += `
+                <li class="flex items-center justify-between gap-2 bg-[#f8fafc] rounded-xl px-3 py-2">
+                  <span>• ${formatSimpleDate(item.date, item.fullTimeSlot)}</span>
+                  <button type="button" class="remove-class-btn" title="刪除此課堂" aria-label="刪除此課堂" onclick="removeSelectedClass(${item._idx})">✕</button>
+                </li>`;
             });
             html += `</ul></div>`;
           });
@@ -752,16 +907,13 @@
       showModal('classModal');
       document.getElementById('classModalContent').innerHTML = generateGroupedDates(previousSelectedDates);
     }
-
     function closeClassModal() { hideModal('classModal'); }
-
     function showResetConfirmModal() { showModal('resetConfirmModal'); }
     function closeResetConfirmModal() { hideModal('resetConfirmModal'); }
 
     function confirmResetClasses() {
       previousSelectedDates = [];
       updateSelectedDatesInput();
-      updateClassCountPrompt();
       updateCalendar();
       closeResetConfirmModal();
       closeClassModal();
@@ -769,7 +921,6 @@
 
     function showClearFormConfirmModal() { showModal('clearFormConfirmModal'); }
     function closeClearFormConfirmModal() { hideModal('clearFormConfirmModal'); }
-
     function confirmClearForm() { location.reload(); }
 
     document.querySelectorAll('.modal').forEach(modal => {
@@ -778,12 +929,10 @@
       });
     });
 
-    // ===== 即時驗證 =====
     function validateName(showError = true) {
       const input = document.getElementById('name');
       const errorEl = document.getElementById('nameError');
-      const value = input.value.trim();
-      const valid = value.length >= 1;
+      const valid = input.value.trim().length >= 1;
       if (showError) {
         input.classList.toggle('input-error', !valid);
         errorEl.classList.toggle('show', !valid);
@@ -795,88 +944,91 @@
     function validatePhone(showError = true) {
       const input = document.getElementById('phone');
       const errorEl = document.getElementById('phoneError');
-      // 只保留數字，方便檢查
       const digits = input.value.replace(/\D/g, '');
-      const valid = digits.length === 8 || (digits.length >= 8 && digits.length <= 15);
+      const valid = digits.length >= 8 && digits.length <= 15;
       if (showError) {
         input.classList.toggle('input-error', !valid && input.value.length > 0);
         errorEl.classList.toggle('show', !valid && input.value.length > 0);
         if (!valid && input.value.length > 0) {
-          errorEl.textContent = digits.length < 8 
-            ? '請輸入至少 8 位數字的手機號碼' 
-            : '請輸入有效的聯絡電話';
-        } else {
-          errorEl.classList.remove('show');
+          errorEl.textContent = digits.length < 8 ? '請輸入至少 8 位數字的手機號碼' : '請輸入有效的聯絡電話';
         }
       }
-      // 空白時也算未通過（提交時用）
       return digits.length >= 8;
     }
 
     document.getElementById('name').addEventListener('blur', () => validateName(true));
     document.getElementById('name').addEventListener('input', () => {
-      if (document.getElementById('name').classList.contains('input-error')) {
-        validateName(true);
-      }
+      if (document.getElementById('name').classList.contains('input-error')) validateName(true);
     });
-
     document.getElementById('phone').addEventListener('blur', () => validatePhone(true));
     document.getElementById('phone').addEventListener('input', () => {
-      if (document.getElementById('phone').classList.contains('input-error')) {
-        validatePhone(true);
-      }
+      if (document.getElementById('phone').classList.contains('input-error')) validatePhone(true);
     });
 
-    document.getElementById('registrationForm').addEventListener('submit', function(e) {
-      e.preventDefault();
+    function renderConfirmContent() {
+      const activeDates = previousSelectedDates.filter(d => !d.pendingCancel);
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const allClassTypes = [...new Set(activeDates.map(d => d.classType))].join(', ');
+
+      document.getElementById('confirmContent').innerHTML = `
+        <p><strong>學員姓名：</strong> ${name}</p>
+        <p><strong>聯絡電話：</strong> ${phone}</p>
+        <p><strong>班別：</strong> ${allClassTypes}</p>
+        <p><strong>總堂數：</strong> <span class="text-[#7c3aed] font-bold">共 ${activeDates.length} 堂</span></p>
+        <div class="mt-6 border-t pt-5">${generateGroupedDates(previousSelectedDates)}</div>
+      `;
+    }
+
+    function triggerFormReview() {
       const nameValid = validateName(true);
       const phoneValid = validatePhone(true);
       const activeDates = previousSelectedDates.filter(d => !d.pendingCancel);
 
       if (!nameValid || !phoneValid || activeDates.length === 0) {
-        if (activeDates.length === 0) {
-          alert('請至少選擇一堂課');
-        }
-        // 滾動到第一個錯誤欄位
-        const firstError = document.querySelector('.input-error');
-        if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (activeDates.length === 0) alert('請至少選擇一堂課');
+        document.querySelector('.input-error')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
 
-      const name = document.getElementById('name').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-
-      document.getElementById('confirmContent').innerHTML = `
-        <p><strong>學員姓名：</strong> ${name}</p>
-        <p><strong>聯絡電話：</strong> ${phone}</p>
-        <p><strong>班別：</strong> ${selectedClassType}</p>
-        <p><strong>總堂數：</strong> 共 ${activeDates.length} 堂</p>
-        <div class="mt-8 border-t pt-6">${generateGroupedDates(previousSelectedDates)}</div>
-      `;
+      renderConfirmContent();
       showModal('confirmModal');
+    }
+
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      triggerFormReview();
     });
 
     function cancelSubmission() { hideModal('confirmModal'); }
 
     async function confirmSubmission() {
-      hideModal('confirmModal');
+      const btn = document.getElementById('confirmSubmitBtn');
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = '提交中...';
+
       const form = document.getElementById('registrationForm');
       const fd = new FormData(form);
-      
-      fd.set('entry.1451557446', `共 ${previousSelectedDates.filter(d => !d.pendingCancel).length} 堂`);
-      fd.set('entry.781986668', selectedClassType);
+      const activeDates = previousSelectedDates.filter(d => !d.pendingCancel);
+      const allClassTypes = [...new Set(activeDates.map(d => d.classType))].join(', ');
+
+      fd.set('entry.1451557446', `共 ${activeDates.length} 堂`);
+      fd.set('entry.781986668', allClassTypes);
 
       try {
         await fetch(form.action, { method: 'POST', body: fd, mode: 'no-cors' });
       } catch(e) {}
 
+      hideModal('confirmModal');
       document.getElementById('formContainer').classList.add('hidden');
+      document.getElementById('stickyBar').classList.remove('visible');
       document.getElementById('thankYouPage').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function restartForm() { location.reload(); }
 
-    // 初始化
     loadScheduleFromSheet();
   </script>
 </body>
