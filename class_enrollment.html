@@ -4,59 +4,107 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>培匠跆拳道訓練中心 - 2027年恆常班報名表</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
       --brand: #4B0082;        /* Logo 主色：靛紫 */
-      --brand-light: #6b21a8;  /* 亮一點的深紫 */
-      --brand-soft: #f5f3ff;   /* 極淺薰衣草底 */
-      --accent: #7c3aed;       /* 高對比紫羅蘭（已選狀態/主按鈕） */
+      --brand-deep: #2e0052;
+      --brand-light: #6b21a8;
+      --brand-soft: #f5f3ff;
+      --accent: #7c3aed;       /* 高對比紫羅蘭 */
       --accent-dark: #6d28d9;
-      --gold: #f59e0b;         /* 細緻金邊點綴 */
+      --gold: #f59e0b;
     }
-    * { -webkit-tap-highlight-color: transparent; }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
     body {
-      font-family: 'Noto Sans TC', system-ui, sans-serif;
-      background: linear-gradient(135deg, #f5f3ff 0%, #f8fafc 100%);
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #f3e8ff 0%, #f8fafc 45%, #f1f5f9 100%);
       color: #1f2937;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 12px 10px 110px;
+      padding: 12px 10px 116px;
     }
     @media (min-width: 640px) {
-      body { padding: 24px 20px 110px; }
+      body { padding: 28px 20px 120px; }
     }
-    .form-container {
-      background: white;
+
+    .app-shell {
       max-width: 960px;
       width: 100%;
-      border-radius: 24px;
-      box-shadow: 0 20px 45px -12px rgba(75, 0, 130, 0.14);
-      overflow: hidden;
     }
-    @media (min-width: 640px) {
-      .form-container { border-radius: 28px; }
-    }
-    .header {
-      background: linear-gradient(135deg, #3b0764 0%, #4B0082 55%, #6b21a8 100%);
+
+    /* 1. Header：武道幾何斜紋暗紋 + 金色腰帶底線 */
+    .header-card {
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.035) 0px,
+          rgba(255, 255, 255, 0.035) 14px,
+          transparent 14px,
+          transparent 28px
+        ),
+        linear-gradient(135deg, #2e0052 0%, #4B0082 55%, #6b21a8 100%);
       color: white;
-      padding: 32px 20px 28px;
+      padding: 32px 20px 30px;
       text-align: center;
       position: relative;
+      border-radius: 26px;
+      box-shadow: 0 20px 40px -15px rgba(75, 0, 130, 0.35);
       overflow: hidden;
+      margin-bottom: 16px;
     }
-    .header::after {
+    .header-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 180px; height: 180px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+    .header-card::after {
       content: '';
       position: absolute;
       bottom: 0; left: 0; right: 0;
       height: 5px;
-      background: linear-gradient(90deg, #d97706, #fbbf24, #d97706);
+      background: linear-gradient(90deg, #d97706, #fde047, #d97706);
     }
     @media (min-width: 640px) {
-      .header { padding: 48px 24px 40px; }
+      .header-card { padding: 44px 28px 40px; border-radius: 30px; margin-bottom: 22px; }
+    }
+
+    /* 預留圓形道場徽章（若之後有 Logo 圖片網址，可換成 <img>） */
+    .logo-emblem {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(253, 224, 71, 0.65);
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 1px;
+      color: #fef08a;
+      backdrop-filter: blur(4px);
+    }
+
+    /* 2. 獨立微浮雕區塊卡片 */
+    .section-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(233, 213, 255, 0.8);
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: 0 10px 30px -12px rgba(75, 0, 130, 0.08);
+    }
+    @media (min-width: 640px) {
+      .section-card { padding: 28px 32px; border-radius: 26px; }
     }
 
     /* 步驟數字徽章 */
@@ -72,39 +120,207 @@
       width: 30px;
       height: 30px;
       border-radius: 999px;
-      background: var(--brand);
+      background: linear-gradient(135deg, #6b21a8, #4B0082);
       color: white;
       font-size: 14px;
       font-weight: 700;
       flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(75, 0, 130, 0.25);
     }
 
-    input {
-      width: 100%;
-      padding: 14px 16px;
+    /* 3. 精品級輸入框（Floating Label + 內嵌圖示 + 驗證狀態剔號） */
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: #fcfaff;
       border: 2px solid #e2e8f0;
-      border-radius: 14px;
-      font-size: 16px; /* 防止 iOS 自動放大 */
-      transition: all 0.2s ease;
-      background: #fff;
+      border-radius: 16px;
+      transition: all 0.22s ease;
     }
-    input:focus {
+    .input-group:hover {
+      border-color: #cbd5e1;
+    }
+    .input-group:focus-within {
+      background: #ffffff;
       border-color: var(--accent);
       box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.14);
-      outline: none;
     }
-    input.input-error {
+    .input-group.input-error {
       border-color: #ef4444;
+      background: #fffafa;
       box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
     }
+    .input-group.input-valid {
+      border-color: #cbd5e1;
+    }
+    .input-group.input-valid:focus-within {
+      border-color: var(--accent);
+    }
+
+    .input-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 15px;
+      color: #6b21a8;
+      flex-shrink: 0;
+    }
+    .phone-prefix {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 10px;
+      padding: 5px 9px;
+      background: #f3e8ff;
+      color: #4B0082;
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .floating-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+    .floating-input {
+      width: 100%;
+      padding: 23px 40px 9px 12px;
+      border: none;
+      background: transparent;
+      font-size: 16px; /* 防止 iOS 自動放大 */
+      font-weight: 600;
+      color: #111827;
+      outline: none;
+    }
+    .floating-label {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      color: #64748b;
+      pointer-events: none;
+      transition: all 0.18s ease;
+      transform-origin: left top;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: calc(100% - 44px);
+    }
+    .floating-input:focus + .floating-label,
+    .floating-input:not(:placeholder-shown) + .floating-label {
+      top: 8px;
+      transform: translateY(0);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .input-group.input-error .floating-label {
+      color: #ef4444;
+    }
+
+    .valid-check {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%) scale(0.6);
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #10b981;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .input-group.input-valid .valid-check {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+
     .field-error {
       color: #ef4444;
       font-size: 13px;
       margin-top: 6px;
-      min-height: 18px;
+      padding-left: 4px;
       display: none;
     }
     .field-error.show { display: block; }
+
+    /* 快速帶入學員資料膠囊 */
+    .quick-fill-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f5f3ff;
+      border: 1.5px solid #ddd6fe;
+      color: #4B0082;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .quick-fill-chip:hover {
+      background: #ede9fe;
+      border-color: #a78bfa;
+    }
+    .quick-fill-remove {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(75, 0, 130, 0.12);
+      color: #4B0082;
+      font-size: 10px;
+      margin-left: 2px;
+    }
+    .quick-fill-remove:hover {
+      background: #ef4444;
+      color: white;
+    }
+
+    /* 4. 班別卡片：跆拳道腰帶色系側邊條 */
+    .class-card {
+      position: relative;
+      overflow: hidden;
+      padding: 14px 14px 14px 18px;
+      border-radius: 18px;
+      border: 2px solid #ede9fe;
+      background: #fcfaff;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .class-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      background: var(--belt-color, #7c3aed);
+    }
+    .class-card:hover {
+      border-color: #a78bfa;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -6px rgba(75, 0, 130, 0.15);
+    }
+    .class-card.selected {
+      background: linear-gradient(135deg, #4B0082 0%, #581c87 100%);
+      color: white;
+      border-color: #4B0082;
+      box-shadow: 0 10px 22px -8px rgba(75, 0, 130, 0.45);
+    }
 
     button, .time-slot span {
       touch-action: manipulation;
@@ -136,6 +352,7 @@
       border-spacing: 5px;
       background: #f5f3ff;
       border-radius: 18px;
+      padding: 3px;
     }
     .calendar-table th {
       background: var(--brand);
@@ -253,6 +470,49 @@
       transform: scale(0.92);
     }
 
+    /* 5. 登機證風格（Ticket UI）確認憑證 */
+    .ticket-card {
+      border: 1.5px solid #e9d5ff;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .ticket-header {
+      background: linear-gradient(135deg, #3b0764 0%, #4B0082 65%, #6b21a8 100%);
+      color: white;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ticket-divider {
+      position: relative;
+      height: 24px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+    }
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid #e9d5ff;
+    }
+    .ticket-divider::before { left: -10px; }
+    .ticket-divider::after { right: -10px; }
+    .ticket-dashed-line {
+      width: 100%;
+      border-top: 2px dashed #e9d5ff;
+      margin: 0 14px;
+    }
+
     /* 底部固定操作列（Sticky Bar） */
     .sticky-bar {
       position: fixed;
@@ -260,7 +520,7 @@
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-top: 1px solid #e9d5ff;
-      box-shadow: 0 -8px 24px -8px rgba(75, 0, 130, 0.12);
+      box-shadow: 0 -8px 24px -8px rgba(75, 0, 130, 0.14);
       padding: 12px 16px max(12px, env(safe-area-inset-bottom));
       z-index: 900;
       transform: translateY(110%);
@@ -283,7 +543,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(59, 7, 100, 0.58);
+      background: rgba(46, 0, 82, 0.6);
+      backdrop-filter: blur(3px);
       align-items: flex-end;
       justify-content: center;
       z-index: 2000;
@@ -292,20 +553,20 @@
     .modal.active { display: flex; }
     .modal-content {
       background: white;
-      border-radius: 24px 24px 0 0;
+      border-radius: 26px 26px 0 0;
       box-shadow: 0 -10px 40px -10px rgb(0 0 0 / 0.25);
       max-width: 680px;
       width: 100%;
-      max-height: 86vh;
+      max-height: 88vh;
       overflow-y: auto;
       padding-bottom: max(24px, env(safe-area-inset-bottom));
     }
     @media (min-width: 640px) {
       .modal { align-items: center; }
       .modal-content {
-        border-radius: 24px;
+        border-radius: 26px;
         width: 92%;
-        box-shadow: 0 30px 60px -15px rgb(0 0 0 / 0.25);
+        box-shadow: 0 30px 60px -15px rgb(0 0 0 / 0.28);
         padding-bottom: 32px;
       }
     }
@@ -332,89 +593,147 @@
       cursor: not-allowed;
       transform: none;
     }
+
+    /* 簡易慶祝彩帶動畫 */
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      z-index: 3000;
+      pointer-events: none;
+      animation: confettiFall 1.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(95vh) rotate(540deg); opacity: 0; }
+    }
   </style>
 </head>
 <body>
-  <div class="form-container" id="formContainer">
-    <div class="header">
-      <h1 class="text-2xl sm:text-4xl font-bold mb-1.5 sm:mb-2">培匠跆拳道訓練中心</h1>
-      <p class="text-base sm:text-2xl font-semibold opacity-95 mb-1">香港實用跆拳道協會旗下道場</p>
-      <p class="text-base sm:text-xl opacity-90">2027年恆常班報名表</p>
+  <div class="app-shell" id="formContainer">
+    <!-- 頂部品牌 Header -->
+    <div class="header-card">
+      <div class="logo-emblem" aria-hidden="true">培匠</div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-1.5">培匠跆拳道訓練中心</h1>
+      <p class="text-sm sm:text-xl font-medium opacity-95 mb-1">香港實用跆拳道協會旗下道場</p>
+      <div class="inline-flex items-center gap-1.5 mt-2 px-3.5 py-1 rounded-full bg-white/15 text-amber-200 text-xs sm:text-sm font-semibold">
+        <span>2027年恆常班報名表</span>
+      </div>
     </div>
 
-    <div class="p-5 sm:p-8 md:p-12">
-      <div id="errorMessage" class="hidden bg-red-50 border border-red-200 text-red-600 p-4 rounded-2xl mb-6 text-center text-sm sm:text-base"></div>
-      
-      <div class="intro-text text-gray-600 text-[15px] sm:text-[17px] leading-relaxed mb-8 sm:mb-10 space-y-2.5">
-        <p>家長你好！👋</p>
-        <p id="introMonths" class="font-semibold text-base sm:text-lg text-[#4B0082]"></p>
+    <div id="errorMessage" class="hidden bg-red-50 border border-red-200 text-red-600 p-4 rounded-2xl mb-4 text-center text-sm sm:text-base"></div>
+
+    <!-- 歡迎引言卡 -->
+    <div class="section-card mb-4 sm:mb-5">
+      <div class="text-gray-600 text-[15px] sm:text-[16.5px] leading-relaxed space-y-2">
+        <p class="font-semibold text-gray-800">家長你好！👋</p>
+        <p id="introMonths" class="font-bold text-base sm:text-lg text-[#4B0082]"></p>
         <p>多謝支持，歡迎繼續幫小朋友報讀恆常班，一齊持續提升跆拳道技術！</p>
         <p>請按小朋友嘅時間表填寫以下資料，<span class="text-[#6d28d9] font-semibold">提交後會收到教練 WhatsApp 確認訊息</span>。</p>
       </div>
+    </div>
 
-      <form id="registrationForm" action="https://docs.google.com/forms/d/e/1FAIpQLSeqgSZkQkcoco7zdhQyPlj-mmbkhK7XrbURMG-rZUXf-4mLzg/formResponse" method="POST" class="space-y-9 sm:space-y-12">
-        <div>
-          <h2 class="step-heading text-xl sm:text-2xl font-bold text-[#4B0082] mb-4 sm:mb-6">
+    <form id="registrationForm" action="https://docs.google.com/forms/d/e/1FAIpQLSeqgSZkQkcoco7zdhQyPlj-mmbkhK7XrbURMG-rZUXf-4mLzg/formResponse" method="POST" class="space-y-4 sm:space-y-5">
+      <!-- 步驟 1：學員資訊 -->
+      <div class="section-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 sm:mb-5">
+          <h2 class="step-heading text-lg sm:text-2xl font-bold text-[#4B0082]">
             <span class="step-badge">1</span>
             <span>學員資訊</span>
           </h2>
-          <div class="space-y-5">
-            <div>
-              <label class="block font-medium mb-1.5 text-sm sm:text-base" for="name">學員中文姓名</label>
-              <input type="text" id="name" name="entry.1485466301" autocomplete="name" placeholder="請輸入中文全名" required>
-              <div class="field-error" id="nameError">請輸入學員中文姓名</div>
+          <span class="text-xs text-gray-400">自動記憶資料，下次免重填</span>
+        </div>
+
+        <!-- 智慧快速帶入膠囊區 -->
+        <div id="savedProfilesBar" class="hidden mb-4">
+          <div class="text-xs font-medium text-gray-500 mb-1.5">⚡ 點擊快速帶入上次學員資料：</div>
+          <div id="savedProfilesList" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- 提交給 Google Form 的真實電話隱藏欄位（純數字無空白） -->
+        <input type="hidden" id="phoneClean" name="entry.1919163075">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- 學員中文姓名 -->
+          <div>
+            <div class="input-group" id="nameGroup">
+              <span class="input-icon" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                </svg>
+              </span>
+              <div class="floating-wrap">
+                <input type="text" id="name" name="entry.1485466301" class="floating-input" placeholder=" " autocomplete="name" required>
+                <label class="floating-label" for="name">學員中文姓名（例如：陳小明）</label>
+                <span class="valid-check" aria-hidden="true">✓</span>
+              </div>
             </div>
-            <div>
-              <label class="block font-medium mb-1.5 text-sm sm:text-base" for="phone">聯絡電話（需接收WhatsApp）</label>
-              <input type="tel" id="phone" name="entry.1919163075" inputmode="numeric" autocomplete="tel" placeholder="例如：91234567" required>
-              <div class="field-error" id="phoneError">請輸入有效的香港手機號碼（8位數字）</div>
+            <div class="field-error" id="nameError">請輸入學員中文姓名</div>
+          </div>
+
+          <!-- 聯絡電話（+852 前綴 + 自動空格格式化） -->
+          <div>
+            <div class="input-group" id="phoneGroup">
+              <span class="phone-prefix" aria-hidden="true">🇭🇰 +852</span>
+              <div class="floating-wrap">
+                <input type="tel" id="phoneDisplay" class="floating-input" placeholder=" " inputmode="numeric" autocomplete="tel-national" maxlength="17" required>
+                <label class="floating-label" for="phoneDisplay">WhatsApp 聯絡電話</label>
+                <span class="valid-check" aria-hidden="true">✓</span>
+              </div>
             </div>
+            <div class="field-error" id="phoneError">請輸入有效的香港手機號碼（8位數字）</div>
           </div>
         </div>
+      </div>
 
-        <div>
-          <h2 class="step-heading text-xl sm:text-2xl font-bold text-[#4B0082] mb-4 sm:mb-6">
-            <span class="step-badge">2</span>
-            <span>選擇班別</span>
-          </h2>
-          <input type="hidden" id="totalClasses" name="entry.1451557446">
-          <input type="hidden" id="classType" name="entry.781986668">
-          <input type="hidden" id="selectedDates" name="entry.1595158618">
-          
-          <div id="classTypeButtons" class="space-y-5">
-            <!-- Skeleton Loading -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              <div class="skeleton h-[72px]"></div>
-              <div class="skeleton h-[72px]"></div>
-              <div class="skeleton h-[72px]"></div>
-              <div class="skeleton h-[72px] sm:hidden"></div>
-            </div>
+      <!-- 步驟 2：選擇班別 -->
+      <div class="section-card">
+        <h2 class="step-heading text-lg sm:text-2xl font-bold text-[#4B0082] mb-4 sm:mb-5">
+          <span class="step-badge">2</span>
+          <span>選擇班別</span>
+        </h2>
+        <input type="hidden" id="totalClasses" name="entry.1451557446">
+        <input type="hidden" id="classType" name="entry.781986668">
+        <input type="hidden" id="selectedDates" name="entry.1595158618">
+        
+        <div id="classTypeButtons" class="space-y-5">
+          <!-- Skeleton Loading -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="skeleton h-[76px]"></div>
+            <div class="skeleton h-[76px]"></div>
+            <div class="skeleton h-[76px]"></div>
+            <div class="skeleton h-[76px] sm:hidden"></div>
           </div>
         </div>
+      </div>
 
-        <div id="scheduleSection" class="hidden scroll-mt-4">
-          <h2 class="step-heading text-xl sm:text-2xl font-bold text-[#4B0082] mb-2">
-            <span class="step-badge">3</span>
-            <span>選擇上課日期與時段</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-gray-500 mb-5 pl-10">有 * 為色帶可參加班別</p>
-          <div id="calendar" class="calendar-container"></div>
-          <p id="classCountPrompt" class="text-center text-[#4B0082] mt-5 font-bold text-base sm:text-lg"></p>
-        </div>
+      <!-- 步驟 3：選擇上課日期與時段 -->
+      <div id="scheduleSection" class="section-card hidden scroll-mt-4">
+        <h2 class="step-heading text-lg sm:text-2xl font-bold text-[#4B0082] mb-1.5">
+          <span class="step-badge">3</span>
+          <span>選擇上課日期與時段</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-gray-500 mb-5 pl-10">有 * 為色帶可參加班別</p>
+        <div id="calendar" class="calendar-container"></div>
+        <p id="classCountPrompt" class="text-center text-[#4B0082] mt-4 font-bold text-base sm:text-lg"></p>
+      </div>
 
-        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4">
-          <button type="submit" class="btn-accent flex-1 py-4 sm:py-5 text-base sm:text-lg font-bold rounded-2xl shadow-lg">下一步：確認資料</button>
-          <button type="button" onclick="showClearFormConfirmModal()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 flex-1 py-3.5 sm:py-5 text-base sm:text-lg font-semibold rounded-2xl">清除表單</button>
-        </div>
-      </form>
-    </div>
+      <!-- 表單底部操作按鈕 -->
+      <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2">
+        <button type="submit" class="btn-accent flex-1 py-4 sm:py-5 text-base sm:text-lg font-bold rounded-2xl shadow-lg">下一步：確認資料</button>
+        <button type="button" onclick="showClearFormConfirmModal()" class="bg-white hover:bg-gray-100 border border-gray-200 text-gray-700 flex-1 py-3.5 sm:py-5 text-base sm:text-lg font-semibold rounded-2xl">清除表單</button>
+      </div>
+    </form>
   </div>
 
   <!-- 底部固定操作列（Sticky Bar） -->
   <div id="stickyBar" class="sticky-bar" aria-live="polite">
     <div class="sticky-bar-inner">
       <button type="button" onclick="showClassModal()" class="text-left group">
-        <div class="text-xs text-gray-500 group-hover:text-[#4B0082]">點擊檢視已選課程</div>
+        <div class="text-xs text-gray-500 group-hover:text-[#4B0082]">點擊檢視或刪減已選課程</div>
         <div class="text-lg font-bold text-[#4B0082] leading-tight">
           已選 <span id="stickyCount" class="text-[#7c3aed]">0</span> 堂
         </div>
@@ -425,27 +744,27 @@
     </div>
   </div>
 
-  <!-- Confirm Modal -->
+  <!-- Confirm Modal（登機證 Ticket UI 風格） -->
   <div id="confirmModal" class="modal">
-    <div class="modal-content p-6 sm:p-8">
+    <div class="modal-content p-5 sm:p-8">
       <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-4 sm:hidden"></div>
-      <h2 class="text-xl sm:text-2xl font-bold text-[#4B0082] mb-4">請確認報名資料</h2>
-      <div id="confirmContent" class="space-y-3 text-gray-700 text-sm sm:text-base"></div>
-      <div class="flex gap-3 mt-7">
+      <h2 class="text-xl sm:text-2xl font-bold text-[#4B0082] mb-4">請確認報名憑證</h2>
+      <div id="confirmContent"></div>
+      <div class="flex gap-3 mt-6">
         <button type="button" onclick="cancelSubmission()" class="flex-1 py-3.5 sm:py-4 bg-gray-100 hover:bg-gray-200 rounded-2xl font-medium">返回修改</button>
-        <button type="button" id="confirmSubmitBtn" onclick="confirmSubmission()" class="flex-1 py-3.5 sm:py-4 btn-accent rounded-2xl font-bold">確認提交</button>
+        <button type="button" id="confirmSubmitBtn" onclick="confirmSubmission()" class="flex-1 py-3.5 sm:py-4 btn-accent rounded-2xl font-bold shadow-md">確認提交</button>
       </div>
     </div>
   </div>
 
   <!-- Class Modal -->
   <div id="classModal" class="modal">
-    <div class="modal-content p-6 sm:p-8">
+    <div class="modal-content p-5 sm:p-8">
       <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-4 sm:hidden"></div>
-      <h2 class="text-xl sm:text-2xl font-bold text-[#4B0082] mb-4">已選課程</h2>
+      <h2 class="text-xl sm:text-2xl font-bold text-[#4B0082] mb-4">已選課程明細</h2>
       <div id="classModalContent" class="max-h-[55vh] overflow-auto text-sm"></div>
       <div class="flex gap-3 mt-6">
-        <button type="button" onclick="showResetConfirmModal()" class="flex-1 py-3.5 bg-red-100 text-red-700 rounded-2xl font-medium">重選課堂</button>
+        <button type="button" onclick="showResetConfirmModal()" class="flex-1 py-3.5 bg-red-100 text-red-700 rounded-2xl font-medium">全部重選</button>
         <button type="button" onclick="closeClassModal()" class="flex-1 py-3.5 bg-gray-100 hover:bg-gray-200 rounded-2xl font-medium">關閉</button>
       </div>
     </div>
@@ -473,15 +792,32 @@
     </div>
   </div>
 
-  <div id="thankYouPage" class="hidden form-container p-10 sm:p-12 text-center">
-    <div class="w-16 h-16 bg-purple-100 text-[#4B0082] rounded-full flex items-center justify-center text-3xl mx-auto mb-5 font-bold">✓</div>
-    <h2 class="text-2xl sm:text-3xl font-bold text-[#4B0082] mb-3">報名成功！🎉</h2>
-    <p class="text-gray-600 text-base sm:text-lg">您將收到教練 WhatsApp 確認訊息</p>
-    <button type="button" onclick="restartForm()" class="mt-8 btn-accent px-10 py-4 text-base sm:text-lg font-bold rounded-2xl shadow-md">重新報名</button>
+  <!-- 報名成功頁（含一鍵複製時間表備忘） -->
+  <div id="thankYouPage" class="hidden app-shell">
+    <div class="section-card p-8 sm:p-12 text-center">
+      <div class="w-16 h-16 bg-purple-100 text-[#4B0082] rounded-full flex items-center justify-center text-3xl mx-auto mb-5 font-bold shadow-inner">✓</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#4B0082] mb-2">報名成功！🎉</h2>
+      <p class="text-gray-600 text-base sm:text-lg mb-6">您將收到教練 WhatsApp 確認訊息</p>
+
+      <!-- 報名摘要預覽與複製 -->
+      <div class="max-w-md mx-auto bg-[#faf8ff] border border-purple-200 rounded-2xl p-4 text-left text-sm text-gray-700 mb-6">
+        <div class="font-bold text-[#4B0082] mb-2">📋 報名紀錄備忘</div>
+        <pre id="summaryCopyText" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-gray-600 leading-relaxed max-h-52 overflow-y-auto"></pre>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
+        <button type="button" id="copyScheduleBtn" onclick="copySubmittedSchedule()" class="flex-1 py-3.5 px-6 bg-purple-100 hover:bg-purple-200 text-[#4B0082] font-bold rounded-2xl transition">
+          📋 複製已報讀時間表
+        </button>
+        <button type="button" onclick="restartForm()" class="flex-1 py-3.5 px-6 btn-accent font-bold rounded-2xl shadow-md">
+          為另一位學員報名
+        </button>
+      </div>
+    </div>
   </div>
 
   <footer class="w-full max-w-[960px] text-center text-gray-400 text-xs sm:text-sm mt-6">
-    版本 2.7 • 2027現有學員恆常班版
+    版本 3.0 • 2027現有學員恆常班版
   </footer>
 
   <script>
@@ -489,6 +825,9 @@
     let holidays = {};
     let previousSelectedDates = [];
     let selectedClassType = '';
+    let lastSubmittedSummaryText = '';
+
+    const STORAGE_KEY = 'pj_tkd_saved_students_v1';
     const year = '2027';
     const months = ['01', '02', '03'];
     const weekdayOrder = ['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期日'];
@@ -498,6 +837,117 @@
     const holidayApiUrl = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:json&tq=SELECT%20E%2CG&sheet=${encodeURIComponent(sheetName)}&gid=1665933338`;
 
     document.getElementById('introMonths').textContent = `以下係 2027 年培匠現有學員恆常班報名表 📝`;
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    // ===== 電話自動空格格式化（例如 9123 4567） =====
+    function formatHkPhoneDisplay(raw) {
+      let digits = String(raw || '').replace(/\D/g, '');
+      // 若瀏覽器自動填入帶 852 開頭且超過 10 位數，自動去掉國碼顯示
+      if (digits.startsWith('852') && digits.length === 11) {
+        digits = digits.slice(3);
+      }
+      digits = digits.slice(0, 15);
+      if (digits.length === 8) {
+        return `${digits.slice(0, 4)} ${digits.slice(4)}`;
+      }
+      if (digits.length > 4 && digits.length < 8) {
+        return `${digits.slice(0, 4)} ${digits.slice(4)}`;
+      }
+      return digits;
+    }
+
+    function syncCleanPhone() {
+      const displayEl = document.getElementById('phoneDisplay');
+      const digits = displayEl.value.replace(/\D/g, '');
+      document.getElementById('phoneClean').value = digits;
+      return digits;
+    }
+
+    // ===== 智慧記憶學員資料（LocalStorage，最多存 3 位方便兄弟姊妹切換） =====
+    function getSavedProfiles() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveStudentProfile(name, cleanPhone) {
+      if (!name || !cleanPhone) return;
+      try {
+        let list = getSavedProfiles().filter(p => p.name !== name);
+        list.unshift({ name, phone: cleanPhone });
+        list = list.slice(0, 3);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function removeSavedProfile(index, event) {
+      event.stopPropagation();
+      try {
+        const list = getSavedProfiles();
+        list.splice(index, 1);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        renderSavedProfiles();
+      } catch (e) {}
+    }
+
+    function applySavedProfile(index) {
+      const list = getSavedProfiles();
+      const item = list[index];
+      if (!item) return;
+      const nameInput = document.getElementById('name');
+      const phoneDisplay = document.getElementById('phoneDisplay');
+      nameInput.value = item.name;
+      phoneDisplay.value = formatHkPhoneDisplay(item.phone);
+      syncCleanPhone();
+      validateName(true);
+      validatePhone(true);
+    }
+
+    function renderSavedProfiles() {
+      const bar = document.getElementById('savedProfilesBar');
+      const listEl = document.getElementById('savedProfilesList');
+      const list = getSavedProfiles();
+      if (!list.length) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      listEl.innerHTML = '';
+      list.forEach((p, idx) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'quick-fill-chip';
+        chip.innerHTML = `
+          <span>${escapeHtml(p.name)} (${escapeHtml(formatHkPhoneDisplay(p.phone))})</span>
+          <span class="quick-fill-remove" title="移除此紀錄">✕</span>
+        `;
+        chip.addEventListener('click', () => applySavedProfile(idx));
+        chip.querySelector('.quick-fill-remove').addEventListener('click', (ev) => removeSavedProfile(idx, ev));
+        listEl.appendChild(chip);
+      });
+    }
+
+    // ===== 依班別回傳對應「腰帶色系」側邊條顏色 =====
+    function getBeltAccentColor(type) {
+      if (type.includes('幼兒')) return '#facc15';          // 黃帶
+      if (type.includes('兒童') || type.includes('6歲')) {
+        return type.includes('高') ? '#ef4444' : '#22c55e'; // 高班紅帶 / 初班綠帶
+      }
+      if (type.includes('成人') || type.includes('青少年')) {
+        return type.includes('高') ? '#1e293b' : '#3b82f6'; // 高班黑帶 / 初班藍帶
+      }
+      if (type.includes('品勢') || type.includes('搏擊')) return '#f59e0b'; // 專項金帶
+      return '#7c3aed';
+    }
 
     function parseGvizDate(val, formatted) {
       if (formatted && /^\d{4}-\d{2}-\d{2}$/.test(formatted)) return formatted;
@@ -633,21 +1083,23 @@
           }
 
           const countForType = previousSelectedDates.filter(d => !d.pendingCancel && d.classType === type).length;
+          const isSelected = selectedClassType === type;
 
           const btn = document.createElement('button');
           btn.type = 'button';
-          const isSelected = selectedClassType === type;
-          btn.className = `relative px-4 py-3.5 rounded-2xl border-2 text-left transition-all sm:min-w-[160px] ${
-            isSelected
-              ? 'bg-[#4B0082] text-white border-[#4B0082] shadow-md'
-              : 'border-purple-100 bg-[#f5f3ff] hover:border-[#7c3aed] text-gray-800'
-          }`;
+          btn.style.setProperty('--belt-color', getBeltAccentColor(type));
+          btn.className = `class-card sm:min-w-[172px] ${isSelected ? 'selected' : ''}`;
 
           btn.innerHTML = `
-            ${isSelected ? '<span class="absolute top-2 right-2.5 text-amber-300 font-bold text-sm">✓</span>' : ''}
-            <span class="block font-semibold text-sm sm:text-base leading-tight pr-4">${type}</span>
-            <span class="flex items-center justify-between gap-2 mt-1">
-              ${hours ? `<span class="text-xs sm:text-sm ${isSelected ? 'text-purple-200 font-medium' : 'text-gray-500'}">${hours}小時</span>` : '<span></span>'}
+            <span class="block font-bold text-sm sm:text-base leading-snug">${escapeHtml(type)}</span>
+            <span class="flex items-center justify-between gap-2 mt-1.5">
+              ${hours ? `
+                <span class="inline-flex items-center gap-1 text-xs ${isSelected ? 'text-purple-200' : 'text-gray-500'}">
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l3.5 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  ${hours}小時
+                </span>` : '<span></span>'}
               ${countForType > 0 ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-[#3b0764]">已選${countForType}</span>` : ''}
             </span>
           `;
@@ -764,7 +1216,7 @@
               pillWrap.className = 'text-center';
               const holLabel = document.createElement('span');
               holLabel.className = 'holiday-pill';
-              holLabel.innerHTML = holidayName.replace(/\n/g, '<br>');
+              holLabel.innerHTML = escapeHtml(holidayName).replace(/\n/g, '<br>');
               pillWrap.appendChild(holLabel);
               td.appendChild(pillWrap);
             }
@@ -814,12 +1266,10 @@
 
       const activeDates = previousSelectedDates.filter(d => !d.pendingCancel);
 
-      // 若已選課程明細視窗正在開啟，即時重新渲染
       if (document.getElementById('classModal').classList.contains('active')) {
         document.getElementById('classModalContent').innerHTML = generateGroupedDates(previousSelectedDates);
       }
 
-      // 若確認視窗正在開啟，即時重新渲染或關閉
       if (document.getElementById('confirmModal').classList.contains('active')) {
         if (activeDates.length === 0) {
           hideModal('confirmModal');
@@ -868,19 +1318,19 @@
       let html = '';
       Object.keys(grouped).forEach(classType => {
         const total = Object.values(grouped[classType]).flatMap(w => Object.values(w)).flat().length;
-        html += `<div class="mb-6"><h3 class="font-bold text-lg mb-2 text-[#4B0082]">${classType} <span class="text-[#7c3aed]">(${total}堂)</span></h3>`;
+        html += `<div class="mb-5 last:mb-0"><h3 class="font-bold text-base sm:text-lg mb-2 text-[#4B0082]">${escapeHtml(classType)} <span class="text-[#7c3aed]">(${total}堂)</span></h3>`;
         weekdayOrder.forEach(weekday => {
           if (!grouped[classType][weekday]) return;
           const mGroups = grouped[classType][weekday];
           const wdCount = Object.values(mGroups).flat().length;
-          html += `<div class="mb-4"><h4 class="font-semibold text-base mb-1.5">${weekday} (${wdCount}堂)</h4>`;
+          html += `<div class="mb-3"><h4 class="font-semibold text-sm sm:text-base mb-1.5 text-gray-800">${weekday} (${wdCount}堂)</h4>`;
           Object.keys(mGroups).sort().forEach(month => {
             const items = mGroups[month].sort((a,b) => a.date.localeCompare(b.date));
-            html += `<div class="mb-2"><h5 class="font-medium text-sm text-gray-600 mb-1">${parseInt(month.split('-')[1], 10)}月 (${items.length}堂)</h5><ul class="pl-2 space-y-1.5 text-sm">`;
+            html += `<div class="mb-2"><h5 class="font-medium text-xs sm:text-sm text-gray-500 mb-1">${parseInt(month.split('-')[1], 10)}月 (${items.length}堂)</h5><ul class="space-y-1.5 text-sm">`;
             items.forEach(item => {
               html += `
-                <li class="flex items-center justify-between gap-2 bg-[#f8fafc] rounded-xl px-3 py-2">
-                  <span>• ${formatSimpleDate(item.date, item.fullTimeSlot)}</span>
+                <li class="flex items-center justify-between gap-2 bg-[#faf8ff] border border-purple-100 rounded-xl px-3 py-2">
+                  <span class="font-medium text-gray-700">• ${formatSimpleDate(item.date, item.fullTimeSlot)}</span>
                   <button type="button" class="remove-class-btn" title="刪除此課堂" aria-label="刪除此課堂" onclick="removeSelectedClass(${item._idx})">✕</button>
                 </li>`;
             });
@@ -891,6 +1341,22 @@
         html += `</div>`;
       });
       return html;
+    }
+
+    // 產生純文字版課表摘要（供成功頁面複製備忘）
+    function generatePlainSummary(name, displayPhone, dates) {
+      const active = dates.filter(d => !d.pendingCancel).sort((a, b) => a.date.localeCompare(b.date));
+      const lines = [
+        `【培匠跆拳道 2027 恆常班報名紀錄】`,
+        `學員：${name}`,
+        `電話：${displayPhone}`,
+        `總堂數：共 ${active.length} 堂`,
+        `----------------`
+      ];
+      active.forEach(d => {
+        lines.push(`• ${formatDateWithDay(d.date, d.fullTimeSlot, d.classType)}`);
+      });
+      return lines.join('\n');
     }
 
     function formatSimpleDate(dateStr, fullTimeSlot) {
@@ -929,54 +1395,91 @@
       });
     });
 
+    // ===== 輸入框即時驗證與視覺狀態 =====
     function validateName(showError = true) {
       const input = document.getElementById('name');
+      const group = document.getElementById('nameGroup');
       const errorEl = document.getElementById('nameError');
       const valid = input.value.trim().length >= 1;
+
+      group.classList.toggle('input-valid', valid);
       if (showError) {
-        input.classList.toggle('input-error', !valid);
+        group.classList.toggle('input-error', !valid);
         errorEl.classList.toggle('show', !valid);
-        errorEl.textContent = valid ? '' : '請輸入學員中文姓名';
       }
       return valid;
     }
 
     function validatePhone(showError = true) {
-      const input = document.getElementById('phone');
+      const displayInput = document.getElementById('phoneDisplay');
+      const group = document.getElementById('phoneGroup');
       const errorEl = document.getElementById('phoneError');
-      const digits = input.value.replace(/\D/g, '');
+      const digits = syncCleanPhone();
       const valid = digits.length >= 8 && digits.length <= 15;
+
+      group.classList.toggle('input-valid', valid);
       if (showError) {
-        input.classList.toggle('input-error', !valid && input.value.length > 0);
-        errorEl.classList.toggle('show', !valid && input.value.length > 0);
-        if (!valid && input.value.length > 0) {
-          errorEl.textContent = digits.length < 8 ? '請輸入至少 8 位數字的手機號碼' : '請輸入有效的聯絡電話';
+        const hasError = !valid;
+        group.classList.toggle('input-error', hasError);
+        errorEl.classList.toggle('show', hasError);
+        if (hasError) {
+          errorEl.textContent = digits.length < 8 ? '請輸入至少 8 位數字的香港手機號碼' : '請輸入有效的聯絡電話';
         }
       }
-      return digits.length >= 8;
+      return valid;
     }
 
     document.getElementById('name').addEventListener('blur', () => validateName(true));
     document.getElementById('name').addEventListener('input', () => {
-      if (document.getElementById('name').classList.contains('input-error')) validateName(true);
-    });
-    document.getElementById('phone').addEventListener('blur', () => validatePhone(true));
-    document.getElementById('phone').addEventListener('input', () => {
-      if (document.getElementById('phone').classList.contains('input-error')) validatePhone(true);
+      const group = document.getElementById('nameGroup');
+      if (group.classList.contains('input-error')) validateName(true);
+      else validateName(false);
     });
 
+    document.getElementById('phoneDisplay').addEventListener('input', (e) => {
+      const formatted = formatHkPhoneDisplay(e.target.value);
+      if (e.target.value !== formatted) {
+        e.target.value = formatted;
+      }
+      const group = document.getElementById('phoneGroup');
+      if (group.classList.contains('input-error')) validatePhone(true);
+      else validatePhone(false);
+    });
+    document.getElementById('phoneDisplay').addEventListener('blur', () => {
+      if (document.getElementById('phoneDisplay').value.trim().length > 0) {
+        validatePhone(true);
+      }
+    });
+
+    // ===== 登機證風格（Ticket UI）確認視窗內容 =====
     function renderConfirmContent() {
       const activeDates = previousSelectedDates.filter(d => !d.pendingCancel);
       const name = document.getElementById('name').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const allClassTypes = [...new Set(activeDates.map(d => d.classType))].join(', ');
+      const phoneFormatted = document.getElementById('phoneDisplay').value.trim();
+      const allClassTypes = [...new Set(activeDates.map(d => d.classType))].join('、');
 
       document.getElementById('confirmContent').innerHTML = `
-        <p><strong>學員姓名：</strong> ${name}</p>
-        <p><strong>聯絡電話：</strong> ${phone}</p>
-        <p><strong>班別：</strong> ${allClassTypes}</p>
-        <p><strong>總堂數：</strong> <span class="text-[#7c3aed] font-bold">共 ${activeDates.length} 堂</span></p>
-        <div class="mt-6 border-t pt-5">${generateGroupedDates(previousSelectedDates)}</div>
+        <div class="ticket-card">
+          <div class="ticket-header">
+            <div>
+              <div class="text-xs text-purple-200 uppercase tracking-wider">學員資料</div>
+              <div class="text-xl font-extrabold mt-0.5">${escapeHtml(name)}</div>
+              <div class="text-xs sm:text-sm text-purple-100 mt-1">WhatsApp：+852 ${escapeHtml(phoneFormatted)}</div>
+              <div class="text-xs text-amber-200 mt-1 font-medium">${escapeHtml(allClassTypes)}</div>
+            </div>
+            <div class="text-right bg-white/15 px-3.5 py-2.5 rounded-2xl backdrop-blur-sm flex-shrink-0">
+              <div class="text-xs text-purple-100">總堂數</div>
+              <div class="text-2xl font-extrabold text-amber-300 leading-tight">${activeDates.length} <span class="text-sm font-semibold">堂</span></div>
+            </div>
+          </div>
+          <div class="ticket-divider" aria-hidden="true">
+            <div class="ticket-dashed-line"></div>
+          </div>
+          <div class="px-4 sm:px-5 pb-5 pt-1 max-h-[44vh] overflow-y-auto">
+            <div class="text-xs text-gray-400 mb-2">如欲微調，可點右方 ✕ 直接刪減單堂：</div>
+            ${generateGroupedDates(previousSelectedDates)}
+          </div>
+        </div>
       `;
     }
 
@@ -986,9 +1489,14 @@
       const activeDates = previousSelectedDates.filter(d => !d.pendingCancel);
 
       if (!nameValid || !phoneValid || activeDates.length === 0) {
-        if (activeDates.length === 0) alert('請至少選擇一堂課');
-        document.querySelector('.input-error')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
+        if (!nameValid || !phoneValid) {
+          document.querySelector('.input-error')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        if (activeDates.length === 0) {
+          alert('請至少選擇一堂課');
+          return;
+        }
       }
 
       renderConfirmContent();
@@ -1002,19 +1510,64 @@
 
     function cancelSubmission() { hideModal('confirmModal'); }
 
+    // 輕量紫金彩帶慶祝效果（1.5 秒自動清除）
+    function launchConfetti() {
+      const colors = ['#4B0082', '#7c3aed', '#f59e0b', '#fbbf24', '#c084fc'];
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.background = colors[i % colors.length];
+        el.style.animationDelay = `${Math.random() * 0.35}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2200);
+      }
+    }
+
+    async function copySubmittedSchedule() {
+      if (!lastSubmittedSummaryText) return;
+      const btn = document.getElementById('copyScheduleBtn');
+      try {
+        await navigator.clipboard.writeText(lastSubmittedSummaryText);
+        btn.textContent = '✓ 已複製到剪貼簿！';
+        setTimeout(() => { btn.textContent = '📋 複製已報讀時間表'; }, 2200);
+      } catch (err) {
+        // Fallback
+        const ta = document.createElement('textarea');
+        ta.value = lastSubmittedSummaryText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        btn.textContent = '✓ 已複製到剪貼簿！';
+        setTimeout(() => { btn.textContent = '📋 複製已報讀時間表'; }, 2200);
+      }
+    }
+
     async function confirmSubmission() {
       const btn = document.getElementById('confirmSubmitBtn');
       if (btn.disabled) return;
       btn.disabled = true;
       btn.textContent = '提交中...';
 
-      const form = document.getElementById('registrationForm');
-      const fd = new FormData(form);
+      const cleanPhone = syncCleanPhone();
+      const name = document.getElementById('name').value.trim();
+      const displayPhone = document.getElementById('phoneDisplay').value.trim();
       const activeDates = previousSelectedDates.filter(d => !d.pendingCancel);
       const allClassTypes = [...new Set(activeDates.map(d => d.classType))].join(', ');
 
+      const form = document.getElementById('registrationForm');
+      const fd = new FormData(form);
+      fd.set('entry.1919163075', cleanPhone);
       fd.set('entry.1451557446', `共 ${activeDates.length} 堂`);
       fd.set('entry.781986668', allClassTypes);
+
+      // 儲存學員資料以便下次快速帶入
+      saveStudentProfile(name, cleanPhone);
+
+      // 準備成功頁備忘文字
+      lastSubmittedSummaryText = generatePlainSummary(name, displayPhone, previousSelectedDates);
+      document.getElementById('summaryCopyText').textContent = lastSubmittedSummaryText;
 
       try {
         await fetch(form.action, { method: 'POST', body: fd, mode: 'no-cors' });
@@ -1025,10 +1578,13 @@
       document.getElementById('stickyBar').classList.remove('visible');
       document.getElementById('thankYouPage').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      launchConfetti();
     }
 
     function restartForm() { location.reload(); }
 
+    // 初始化
+    renderSavedProfiles();
     loadScheduleFromSheet();
   </script>
 </body>
